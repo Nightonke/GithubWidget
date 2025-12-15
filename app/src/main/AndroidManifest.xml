@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.nightonke.githubwidget">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
 
@@ -11,9 +10,12 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".MainActivity">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
@@ -21,13 +23,16 @@
             android:name=".SettingsActivity"
             android:windowSoftInputMode="stateHidden"
             android:exported="false"
-            android:screenOrientation="portrait">
-        </activity>
+            android:screenOrientation="portrait" />
 
-        <activity android:name=".LoginActivity"
-            android:screenOrientation="portrait"/>
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
 
-        <service android:name=".GithubWidgetService" />
+        <service
+            android:name=".GithubWidgetService"
+            android:exported="false" />
 
         <service
             android:name=".WidgetListViewService"
@@ -36,10 +41,11 @@
 
         <receiver
             android:name=".GithubWidget0"
-            android:label="4×1">
+            android:label="4×1"
+            android:exported="true">
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_0"/>
+                android:resource="@xml/appwidget_provider_0" />
 
             <intent-filter>
                 <action android:name="com.nightonke.githubwidget.action.CLICK_ALL" />
@@ -53,10 +59,11 @@
 
         <receiver
             android:name=".GithubWidget2"
-            android:label="4×2-1">
+            android:label="4×2-1"
+            android:exported="true">
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_2"/>
+                android:resource="@xml/appwidget_provider_2" />
 
             <intent-filter>
                 <action android:name="com.nightonke.githubwidget.action.CLICK_ALL" />
@@ -76,10 +83,11 @@
 
         <receiver
             android:name=".GithubWidget3"
-            android:label="4×2-2">
+            android:label="4×2-2"
+            android:exported="true">
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_3"/>
+                android:resource="@xml/appwidget_provider_3" />
 
             <intent-filter>
                 <action android:name="com.nightonke.githubwidget.action.CLICK_ALL" />
@@ -99,10 +107,11 @@
 
         <receiver
             android:name=".GithubWidget1"
-            android:label="4×3-1">
+            android:label="4×3-1"
+            android:exported="true">
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_1"/>
+                android:resource="@xml/appwidget_provider_1" />
 
             <intent-filter>
                 <action android:name="com.nightonke.githubwidget.action.CLICK_ALL" />
@@ -115,10 +124,11 @@
 
         <receiver
             android:name=".GithubWidget6"
-            android:label="4×345-2">
+            android:label="4×345-2"
+            android:exported="true">
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_6"/>
+                android:resource="@xml/appwidget_provider_6" />
 
             <intent-filter>
                 <action android:name="com.nightonke.githubwidget.action.CLICK_ALL" />
@@ -139,10 +149,11 @@
 
         <receiver
             android:name=".GithubWidget7"
-            android:label="4×345-3">
+            android:label="4×345-3"
+            android:exported="true">
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_7"/>
+                android:resource="@xml/appwidget_provider_7" />
 
             <intent-filter>
                 <action android:name="com.nightonke.githubwidget.action.CLICK_ALL" />
@@ -163,10 +174,11 @@
 
         <receiver
             android:name=".GithubWidget4"
-            android:label="4×4-1">
+            android:label="4×4-1"
+            android:exported="true">
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_4"/>
+                android:resource="@xml/appwidget_provider_4" />
 
             <intent-filter>
                 <action android:name="com.nightonke.githubwidget.action.CLICK_ALL" />
@@ -186,10 +198,11 @@
 
         <receiver
             android:name=".GithubWidget5"
-            android:label="4×4-2">
+            android:label="4×4-2"
+            android:exported="true">
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_5"/>
+                android:resource="@xml/appwidget_provider_5" />
 
             <intent-filter>
                 <action android:name="com.nightonke.githubwidget.action.CLICK_ALL" />
@@ -209,10 +222,11 @@
 
         <receiver
             android:name=".GithubWidget8"
-            android:label="4×45-3">
+            android:label="4×45-3"
+            android:exported="true">
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_8"/>
+                android:resource="@xml/appwidget_provider_8" />
 
             <intent-filter>
                 <action android:name="com.nightonke.githubwidget.action.CLICK_ALL" />
@@ -225,10 +239,11 @@
 
         <receiver
             android:name=".GithubWidget9"
-            android:label="4×5-1">
+            android:label="4×5-1"
+            android:exported="true">
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_9"/>
+                android:resource="@xml/appwidget_provider_9" />
 
             <intent-filter>
                 <action android:name="com.nightonke.githubwidget.action.CLICK_ALL" />
@@ -249,10 +264,11 @@
 
         <receiver
             android:name=".GithubWidget10"
-            android:label="4×5-2">
+            android:label="4×5-2"
+            android:exported="true">
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_10"/>
+                android:resource="@xml/appwidget_provider_10" />
 
             <intent-filter>
                 <action android:name="com.nightonke.githubwidget.action.CLICK_ALL" />

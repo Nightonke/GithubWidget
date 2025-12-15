@@ -23,19 +23,17 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.media.ThumbnailUtils;
-import android.os.Build;
 import android.preference.PreferenceManager;
-import android.support.v4.content.ContextCompat;
+import androidx.core.content.ContextCompat;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Display;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.CookieManager;
-import android.webkit.CookieSyncManager;
+import android.widget.Toast;
 import android.widget.RemoteViews;
 
-import com.github.johnpersano.supertoasts.SuperToast;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -319,7 +317,7 @@ public class Util {
         } catch (JSONException e) {
             e.printStackTrace();
         }
-        editor.commit();
+        editor.apply();
     }
 
     /**
@@ -495,6 +493,7 @@ public class Util {
 
 
     public static int lastToast = -1;
+    private static Toast currentToast = null;
 
     /**
      * Show toast.
@@ -504,21 +503,21 @@ public class Util {
     public static void showToast(int text) {
         if (!SettingsManager.getShowToast() || text == lastToast) return;
         lastToast = text;
-        SuperToast.cancelAllSuperToasts();
-        SuperToast superToast = new SuperToast(GithubWidgetApplication.getAppContext());
-        superToast.setAnimations(SuperToast.Animations.FLYIN);
-        superToast.setDuration(SuperToast.Duration.SHORT);
-        superToast.setTextColor(Color.parseColor("#ffffff"));
-        superToast.setTextSize(SuperToast.TextSize.SMALL);
-        superToast.setText(GithubWidgetApplication.getAppContext().getResources().getString(text));
-        superToast.setBackground(SuperToast.Background.RED);
-        superToast.setOnDismissListener(new SuperToast.OnDismissListener() {
+        if (currentToast != null) {
+            currentToast.cancel();
+        }
+        currentToast = Toast.makeText(
+                GithubWidgetApplication.getAppContext(),
+                text,
+                Toast.LENGTH_SHORT);
+        currentToast.show();
+        // Reset lastToast after a delay to allow same message to show again
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
             @Override
-            public void onDismiss(View view) {
+            public void run() {
                 lastToast = -1;
             }
-        });
-        superToast.show();
+        }, 2000);
     }
 
     /**
@@ -1462,7 +1461,7 @@ public class Util {
             if (lastFollowers != -1) return shortNumber(lastFollowers) + "";
             else return "";
         } finally {
-            editor.commit();
+            editor.apply();
         }
     }
 
@@ -1632,7 +1631,7 @@ public class Util {
             e.printStackTrace();
             return "+" + 0;
         } finally {
-            editor.commit();
+            editor.apply();
         }
     }
 
@@ -1722,22 +1721,9 @@ public class Util {
     /**
      * Clean the cookies.
      */
-    @SuppressWarnings("deprecation")
     public static void clearCookies() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            CookieManager.getInstance().removeAllCookies(null);
-            CookieManager.getInstance().flush();
-        } else {
-            CookieSyncManager localCookieSyncManager
-                    = CookieSyncManager.createInstance(GithubWidgetApplication.getAppContext());
-            localCookieSyncManager.startSync();
-            CookieManager localCookieManager = CookieManager.getInstance();
-            localCookieManager.removeAllCookie();
-            localCookieManager.removeSessionCookie();
-            localCookieSyncManager.stopSync();
-            localCookieSyncManager.sync();
-        }
-
+        CookieManager.getInstance().removeAllCookies(null);
+        CookieManager.getInstance().flush();
     }
 
     /**

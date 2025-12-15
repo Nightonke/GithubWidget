@@ -68,7 +68,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putBoolean("SHOW_TOAST", showToast);
-        editor.commit();
+        editor.apply();
     }
 
     public static int getBaseColor() {
@@ -83,7 +83,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putInt("BASE_COLOR", baseColor);
-        editor.commit();
+        editor.apply();
     }
 
     public static void resetBaseColor() {
@@ -106,7 +106,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putInt("TEXT_COLOR", textColor);
-        editor.commit();
+        editor.apply();
     }
 
     public static Weekday getStartWeekDay() {
@@ -130,7 +130,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putInt("START_WEEKDAY", startWeekDay);
-        editor.commit();
+        editor.apply();
     }
     
     public static String getUserName() {
@@ -145,7 +145,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putString("USER_NAME", userName);
-        editor.commit();
+        editor.apply();
     }
 
     public static int getUserId() {
@@ -160,7 +160,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putInt("USER_ID", userId);
-        editor.commit();
+        editor.apply();
     }
 
     public static boolean getShowMonthDashIn3D() {
@@ -175,7 +175,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putBoolean("SHOW_MONTH_DASH_IN_3D", showMonthDashIn3D);
-        editor.commit();
+        editor.apply();
     }
 
     public static boolean getShowWeekdayDashIn3D() {
@@ -190,7 +190,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putBoolean("SHOW_WEEKDAY_DASH_IN_3D", showWeekdayDashIn3D);
-        editor.commit();
+        editor.apply();
     }
 
     public static int getUpdateTime() {
@@ -205,7 +205,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putInt("UPDATE_TIME", updateTime);
-        editor.commit();
+        editor.apply();
     }
 
     public static String getMotto() {
@@ -220,7 +220,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putString("MOTTO", motto);
-        editor.commit();
+        editor.apply();
     }
 
     public static int getFollowers() {
@@ -235,7 +235,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putInt("FOLLOWERS", followers);
-        editor.commit();
+        editor.apply();
     }
 
     public static int getLastUpdateFollowersTime() {
@@ -250,7 +250,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putLong("LAST_UPDATE_FOLLOWERS_TIME", lastUpdateFollowersTime);
-        editor.commit();
+        editor.apply();
     }
 
     public static String getLastUpdateStarsId() {
@@ -265,7 +265,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putString("LAST_UPDATE_STARS_ID", lastUpdateStarsId);
-        editor.commit();
+        editor.apply();
     }
 
     public static String getLastUpdateStarsDate() {
@@ -280,7 +280,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putString("LAST_UPDATE_STARS_DATE", lastUpdateStarsDate);
-        editor.commit();
+        editor.apply();
     }
 
     public static int getTodayStars() {
@@ -295,7 +295,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putInt("TODAY_STARS", todayStars);
-        editor.commit();
+        editor.apply();
     }
     
     public static int getReceivedEventPerPage() {
@@ -310,7 +310,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putInt("RECEIVED_EVENT_PER_PAGE", receivedEventPerPage);
-        editor.commit();
+        editor.apply();
     }
 
     public static ListViewContent getListViewContent() {
@@ -325,7 +325,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putInt("LIST_VIEW_CONTENT", listViewContent.v);
-        editor.commit();
+        editor.apply();
     }
 
     public static Language getLanguage() {
@@ -340,7 +340,7 @@ public class SettingsManager {
         SharedPreferences.Editor editor = PreferenceManager
                 .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
         editor.putString("LANGUAGE", language.v);
-        editor.commit();
+        editor.apply();
     }
 
     public static ArrayList<HashMap<String, String>> getListViewContents() {
@@ -468,7 +468,7 @@ public class SettingsManager {
             SharedPreferences.Editor editor = PreferenceManager
                     .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
             editor.putString("LIST_VIEW_CONTENTS", jsonArray.toString());
-            editor.commit();
+            editor.apply();
         } catch (JSONException j) {
             j.printStackTrace();
             Util.log("Json error in getting list view contents");
@@ -647,7 +647,7 @@ public class SettingsManager {
             SharedPreferences.Editor editor = PreferenceManager
                     .getDefaultSharedPreferences(GithubWidgetApplication.getAppContext()).edit();
             editor.putString("LIST_VIEW_CONTENTS", jsonArray.toString());
-            editor.commit();
+            editor.apply();
         } catch (JSONException j) {
             j.printStackTrace();
             Util.log("Json error in getting list view contents");
